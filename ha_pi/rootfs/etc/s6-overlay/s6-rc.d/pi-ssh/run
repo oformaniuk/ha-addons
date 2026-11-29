@@ -1,0 +1,7 @@
+#!/usr/bin/with-contenv bashio
+set -euo pipefail
+if bashio::config.true 'ssh_enabled'; then
+  exec /usr/sbin/sshd -D -e
+fi
+# Stay alive without binding a port when SSH is disabled.
+exec sleep infinity

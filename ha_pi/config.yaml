@@ -1,7 +1,7 @@
 ---
 name: "Pi Coding Agent"
 description: "Pi coding agent with a persistent browser terminal for Home Assistant"
-version: "1.6.1.2"
+version: "1.6.1.3"
 slug: "ha_pi"
 url: "https://pi.dev"
 arch:
@@ -14,6 +14,10 @@ ingress_port: 8099
 ingress_stream: true
 panel_icon: mdi:pi
 panel_title: Pi
+ports:
+  2222/tcp: null
+ports_description:
+  2222/tcp: "Optional SSH access to the persistent Pi session"
 map:
   - type: homeassistant_config
     path: /homeassistant
@@ -32,6 +36,8 @@ options:
   font_size: 14
   cursor_style: block
   cursor_blink: false
+  ssh_enabled: false
+  ssh_public_key: ""
   pi_settings: []
   pi_packages: []
   npm_packages: []
@@ -43,6 +49,8 @@ schema:
   font_size: int(10,24)
   cursor_style: list(block|underline|bar)
   cursor_blink: bool
+  ssh_enabled: bool
+  ssh_public_key: str
   pi_settings:
     - name: str
       value: str
@@ -59,6 +67,7 @@ schema:
       value: str
 backup_exclude:
   - ".env_vars"
+  - ".ssh/supervisor-env"
   - ".cache/*"
   - ".npm-global/*"
   - ".pi/agent/auth.json"

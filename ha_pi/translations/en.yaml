@@ -11,6 +11,12 @@ configuration:
   cursor_blink:
     name: Blinking cursor
     description: Enable browser terminal cursor blinking.
+  ssh_enabled:
+    name: Enable SSH access
+    description: Enable key-only SSH access to the persistent Pi session. Map port 2222 in the Network settings.
+  ssh_public_key:
+    name: SSH public key
+    description: One authorized public key for the root SSH user. Required when SSH is enabled.
   pi_settings:
     name: Pi settings
     description: Top-level settings.json entries; each value must be a JSON literal. The packages key is managed separately.

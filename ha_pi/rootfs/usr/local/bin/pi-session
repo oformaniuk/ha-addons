@@ -8,6 +8,9 @@ export XDG_CONFIG_HOME=/data/.config
 export XDG_CACHE_HOME=/data/.cache
 export EDITOR=/usr/bin/nano VISUAL=/usr/bin/nano
 [ ! -f /data/.env_vars ] || source /data/.env_vars
+if [[ -n "${SSH_CONNECTION:-}" && -f /data/.ssh/supervisor-env ]]; then
+  source /data/.ssh/supervisor-env
+fi
 cd /homeassistant
 case "${1:-tui}" in
   tui) exec dtach -A /data/sessions/pi-main.sock -r winch pi ;;

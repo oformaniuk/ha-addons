@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1.3
+
+- Add optional key-only SSH access to the persistent Pi session.
+
 ## 1.6.1.2
 
 - Use a Pi symbol for the sidebar icon.
