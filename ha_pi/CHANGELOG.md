@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1.2
+
+- Use a Pi symbol for the sidebar icon.
+
 ## 1.6.1.1
 
 - Add configurable MCP servers, best-effort Home Assistant MCP discovery, and npm command-line dependencies.

@@ -1,7 +1,7 @@
 ---
 name: "Pi Coding Agent"
 description: "Pi coding agent with a persistent browser terminal for Home Assistant"
-version: "1.6.1.1"
+version: "1.6.1.2"
 slug: "ha_pi"
 url: "https://pi.dev"
 arch:
@@ -12,7 +12,7 @@ init: false
 ingress: true
 ingress_port: 8099
 ingress_stream: true
-panel_icon: mdi:console-line
+panel_icon: mdi:pi
 panel_title: Pi
 map:
   - type: homeassistant_config
