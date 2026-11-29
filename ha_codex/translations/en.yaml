@@ -53,6 +53,9 @@ configuration:
   env_vars:
     name: Environment variables
     description: Custom environment variables exposed to Codex and terminal shells after restart.
+  tui_settings:
+    name: Codex TUI settings
+    description: Settings for the Codex [tui] table. Enter each value as a TOML literal, such as true or "full".
   codex_config_extra:
     name: Extra Codex config TOML
-    description: Advanced TOML appended verbatim to /data/.codex/config.toml after generated settings.
+    description: Advanced TOML inserted into /data/.codex/config.toml before generated tables. Add one TOML line per list entry, in order.

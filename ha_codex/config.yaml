@@ -78,8 +78,11 @@ options:
   # Environment variables to inject into the container and Codex session.
   env_vars: []
 
-  # Advanced: appended verbatim to ~/.codex/config.toml.
-  codex_config_extra: ""
+  # Codex TUI settings, with values expressed as TOML literals.
+  tui_settings: []
+
+  # Advanced: TOML lines inserted into ~/.codex/config.toml.
+  codex_config_extra: []
 
 schema:
   mcp_enabled: bool
@@ -109,7 +112,11 @@ schema:
   env_vars:
     - name: str
       value: str
-  codex_config_extra: str
+  tui_settings:
+    - name: str
+      value: str
+  codex_config_extra:
+    - str
 
 backup_exclude:
   - ".npm/*"
