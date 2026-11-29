@@ -1,0 +1,22 @@
+configuration:
+  ui_mode:
+    name: UI mode
+    description: Open a persistent Pi session or a persistent shell.
+  font_size:
+    name: Font size
+    description: Browser terminal font size in pixels.
+  cursor_style:
+    name: Cursor style
+    description: Browser terminal cursor shape.
+  cursor_blink:
+    name: Blinking cursor
+    description: Enable browser terminal cursor blinking.
+  pi_settings:
+    name: Pi settings
+    description: Top-level settings.json entries; each value must be a JSON literal. The packages key is managed separately.
+  pi_packages:
+    name: Pi extension packages
+    description: Pi package sources to install and load, one source per entry. Review packages before installing; extensions execute code.
+  env_vars:
+    name: Environment variables
+    description: Environment variables for Pi and its shell, such as provider API keys.

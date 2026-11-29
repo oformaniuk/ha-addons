@@ -1,0 +1,37 @@
+# Pi Coding Agent
+
+Pi runs in a persistent terminal in the Home Assistant sidebar, with read/write access to `/homeassistant`. Disconnecting from the browser does not stop the `dtach` session. Pi and its tools can execute commands and change Home Assistant files; use only trusted prompts and extensions. The add-on has Home Assistant and Supervisor API access. It is not a security sandbox for your configuration or credentials.
+
+## Getting started
+
+Open **Pi** from the sidebar and use `/login` to authenticate, or configure a provider API key in **Environment variables** and restart the add-on. Pi supports `/settings`, `/model`, and `/resume`; see [Pi documentation](https://pi.dev). Credentials and sessions persist in `/data/.pi/agent`. Credentials are excluded from add-on backups; log in again after restoring a backup.
+
+Set **UI mode** to `shell` for a persistent shell in `/homeassistant`; run `pi` there to start Pi manually. Saving configuration and restarting ends running terminal sessions. Pi stores conversation history so it can be resumed.
+
+## Configuration
+
+In the add-on configuration form:
+
+- **Pi settings**: add one top-level `settings.json` key per entry. The value is a JSON literal, not plain text: use `"anthropic"` for a string, `true` for a boolean, `3` for a number, or `{"enabled":false}` for an object. Settings such as `defaultProvider`, `defaultModel`, `theme`, and `compaction` are supported. Do not use `packages` here; use the package list instead. Duplicate names and invalid JSON prevent startup without replacing the previous settings.
+- **Pi extension packages**: add one Pi package source per entry, for example `npm:@example/pi-tools` or `git:github.com/example/pi-tools@v1`. Pi installs missing packages at startup and retries failures on the next start or `/reload`. Package sources can also be local paths (relative to `/data/.pi/agent`). Removing a list entry stops loading that add-on-managed package, but does not delete its downloaded files. Packages execute code with the add-on's permissions; install only packages you trust.
+- **Environment variables**: add name/value entries for provider keys (for example `ANTHROPIC_API_KEY`). Protected system variables cannot be overridden. Values are stored in add-on options and in `/data/.env_vars`; avoid sharing these files.
+- **UI mode**, **Font size**, **Cursor style**, and **Blinking cursor** control the terminal.
+
+Example in YAML configuration mode (the same lists can be edited in the form):
+
+```yaml
+pi_settings:
+  - name: defaultProvider
+    value: '"anthropic"'
+  - name: defaultModel
+    value: '"claude-sonnet-4-5"'
+  - name: compaction
+    value: '{"enabled":true}'
+pi_packages:
+  - 'npm:@example/pi-tools'
+env_vars:
+  - name: ANTHROPIC_API_KEY
+    value: 'your-api-key'
+```
+
+The add-on manages only the specified top-level settings and package entries in `/data/.pi/agent/settings.json`; other Pi-managed settings are preserved. Removing a managed setting deletes that key on restart. Pi can modify settings interactively, but configured keys are reapplied on restart. Use Pi's native configuration files in `/data/.pi/agent` for advanced configuration such as `models.json`, `mcp.json`, and keybindings. See [Pi settings](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md) and [Pi packages](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md).

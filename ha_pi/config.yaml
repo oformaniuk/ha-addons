@@ -1,0 +1,56 @@
+---
+name: "Pi Coding Agent"
+description: "Pi coding agent with a persistent browser terminal for Home Assistant"
+version: "1.6.1"
+slug: "ha_pi"
+url: "https://pi.dev"
+arch:
+  - aarch64
+  - amd64
+startup: application
+init: false
+ingress: true
+ingress_port: 8099
+ingress_stream: true
+panel_icon: mdi:console-line
+panel_title: Pi
+map:
+  - type: homeassistant_config
+    path: /homeassistant
+    read_only: false
+  - type: app_config
+    path: /data/.pi
+    read_only: false
+hassio_api: true
+hassio_role: manager
+homeassistant_api: true
+host_network: false
+privileged: []
+apparmor: true
+options:
+  ui_mode: tui
+  font_size: 14
+  cursor_style: block
+  cursor_blink: false
+  pi_settings: []
+  pi_packages: []
+  env_vars: []
+schema:
+  ui_mode: list(tui|shell)
+  font_size: int(10,24)
+  cursor_style: list(block|underline|bar)
+  cursor_blink: bool
+  pi_settings:
+    - name: str
+      value: str
+  pi_packages:
+    - str
+  env_vars:
+    - name: str
+      value: str
+backup_exclude:
+  - ".env_vars"
+  - ".cache/*"
+  - ".pi/agent/auth.json"
+  - ".pi/agent/npm/*"
+  - ".pi/agent/git/*"

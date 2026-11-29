@@ -1,0 +1,28 @@
+#!/usr/bin/with-contenv bashio
+set -euo pipefail
+export HOME=/data
+export PI_CODING_AGENT_DIR=/data/.pi/agent
+mkdir -p "$PI_CODING_AGENT_DIR" /data/sessions /data/.cache /data/.config /data/.local/share /homeassistant
+chmod 700 /data/.pi "$PI_CODING_AGENT_DIR"
+
+# Do not replace the previous usable configuration if validation fails.
+if ! /usr/local/bin/pi-settings.js /data/options.json "$PI_CODING_AGENT_DIR"; then
+  bashio::log.fatal 'Invalid Pi configuration; fix the add-on options and restart.'
+  exit 1
+fi
+
+umask 077
+: > /data/.env_vars
+if bashio::config.has_value 'env_vars'; then
+  count=$(bashio::config 'env_vars | length')
+  for ((i=0; i<count; i++)); do
+    name=$(bashio::config "env_vars[${i}].name")
+    value=$(bashio::config "env_vars[${i}].value" '')
+    case "$name" in
+      ''|HOME|PATH|SUPERVISOR_TOKEN|HASSIO_TOKEN|PI_CODING_AGENT_DIR|XDG_CONFIG_HOME|XDG_DATA_HOME|XDG_CACHE_HOME|*[!A-Za-z0-9_]*|[0-9]*)
+        bashio::log.warning "Ignoring protected or invalid env var name: ${name}" ;;
+      *) printf 'export %s=%q\n' "$name" "$value" >> /data/.env_vars ;;
+    esac
+  done
+fi
+bashio::log.info 'Pi initialization complete; Pi installs configured packages on startup.'

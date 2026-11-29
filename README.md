@@ -9,6 +9,11 @@ Home Assistant add-on repository for custom add-ons.
 AI coding agent for editing Home Assistant configuration with Codex CLI, ttyd,
 MCP integration, LSP helpers, and persistent sessions.
 
+### Pi Coding Agent
+
+Pi coding agent with a persistent browser terminal, configurable settings, and
+extension packages.
+
 ### ioBroker
 
 ioBroker using the official Docker image, persisting into add-on config.

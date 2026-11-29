@@ -1,0 +1,85 @@
+name: Update Pi add-on
+
+on:
+  schedule:
+    - cron: "27 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check npm for a new Pi release
+        id: versions
+        working-directory: ha_pi
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_version="$(sed -nE 's/^ARG PI_VERSION=([0-9]+\.[0-9]+\.[0-9]+)$/\1/p' Dockerfile)"
+          latest_version="$(curl --fail --silent --show-error --location \
+            https://registry.npmjs.org/@earendil-works%2fpi-coding-agent/latest | jq --raw-output '.version')"
+          for version in "$current_version" "$latest_version"; do
+            if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "Unexpected Pi version: $version" >&2
+              exit 1
+            fi
+          done
+          if [[ "$current_version" == "$latest_version" ]]; then
+            echo "No Pi update available."
+            echo "update_available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "latest_version=$latest_version" >> "$GITHUB_OUTPUT"
+          echo "update_available=true" >> "$GITHUB_OUTPUT"
+
+      - name: Update add-on metadata
+        if: steps.versions.outputs.update_available == 'true'
+        working-directory: ha_pi
+        env:
+          PI_VERSION: ${{ steps.versions.outputs.latest_version }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          version = os.environ["PI_VERSION"]
+          dockerfile = Path("Dockerfile")
+          dockerfile.write_text(re.sub(
+              r"^ARG PI_VERSION=.+$", f"ARG PI_VERSION={version}",
+              dockerfile.read_text(), count=1, flags=re.MULTILINE,
+          ))
+          config = Path("config.yaml")
+          config.write_text(re.sub(
+              r'^version: "[^"]+"$', f'version: "{version}"',
+              config.read_text(), count=1, flags=re.MULTILINE,
+          ))
+          changelog = Path("CHANGELOG.md")
+          changelog.write_text(changelog.read_text().replace(
+              "# Changelog\n",
+              f"# Changelog\n\n## {version}\n\n"
+              f"- Updates Pi coding agent to version `{version}`.\n", 1,
+          ))
+          PY
+
+      - name: Commit update directly to the default branch
+        if: steps.versions.outputs.update_available == 'true'
+        working-directory: ha_pi
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PI_VERSION: ${{ steps.versions.outputs.latest_version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Dockerfile config.yaml CHANGELOG.md
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(ha_pi): update Pi to ${PI_VERSION}"
+          git pull --rebase origin "$DEFAULT_BRANCH"
+          git push origin "HEAD:${DEFAULT_BRANCH}"

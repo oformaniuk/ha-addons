@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export HOME=/data
+export PI_CODING_AGENT_DIR=/data/.pi/agent
+export XDG_DATA_HOME=/data/.local/share
+export XDG_CONFIG_HOME=/data/.config
+export XDG_CACHE_HOME=/data/.cache
+export EDITOR=/usr/bin/nano VISUAL=/usr/bin/nano
+[ ! -f /data/.env_vars ] || source /data/.env_vars
+cd /homeassistant
+case "${1:-tui}" in
+  tui) exec dtach -A /data/sessions/pi-main.sock -r winch pi ;;
+  shell) exec dtach -A /data/sessions/pi-shell.sock -r winch bash ;;
+  *) echo 'Invalid UI mode' >&2; exit 1 ;;
+esac

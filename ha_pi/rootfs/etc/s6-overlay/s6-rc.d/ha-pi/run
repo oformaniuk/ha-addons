@@ -1,0 +1,12 @@
+#!/usr/bin/with-contenv bashio
+set -euo pipefail
+FONT_SIZE=$(bashio::config 'font_size')
+CURSOR_STYLE=$(bashio::config 'cursor_style')
+CURSOR_BLINK=$(bashio::config 'cursor_blink')
+UI_MODE=$(bashio::config 'ui_mode')
+exec ttyd --port 8099 --interface 0.0.0.0 --writable \
+  --terminal-type xterm-256color \
+  --client-option "fontSize=${FONT_SIZE}" \
+  --client-option "cursorStyle=${CURSOR_STYLE}" \
+  --client-option "cursorBlink=${CURSOR_BLINK}" \
+  /usr/local/bin/pi-session "$UI_MODE"

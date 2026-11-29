@@ -9,3 +9,6 @@
 # .NET local build artifacts
 **/bin/
 **/obj/
+
+# Add-on runtime executables are source files, not build artifacts.
+!ha_pi/rootfs/usr/local/bin/
