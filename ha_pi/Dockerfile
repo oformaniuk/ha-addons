@@ -25,7 +25,7 @@ RUN case "$BUILD_ARCH" in aarch64) ARCH=aarch64 ;; amd64) ARCH=x86_64 ;; *) exit
 RUN npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@${PI_VERSION}" \
  && npm cache clean --force
 COPY rootfs /
-RUN chmod +x /usr/local/bin/pi-session /usr/local/bin/pi-settings.js \
+RUN chmod +x /usr/local/bin/pi-session /usr/local/bin/pi-settings.js /usr/local/bin/pi-mcp.js \
     /etc/s6-overlay/s6-rc.d/init-pi/run /etc/s6-overlay/s6-rc.d/ha-pi/run
 WORKDIR /homeassistant
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \

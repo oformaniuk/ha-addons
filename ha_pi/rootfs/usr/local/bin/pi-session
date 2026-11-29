@@ -2,6 +2,7 @@
 set -euo pipefail
 export HOME=/data
 export PI_CODING_AGENT_DIR=/data/.pi/agent
+export PATH="/data/.npm-global/bin:$PATH"
 export XDG_DATA_HOME=/data/.local/share
 export XDG_CONFIG_HOME=/data/.config
 export XDG_CACHE_HOME=/data/.cache

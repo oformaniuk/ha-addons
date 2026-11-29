@@ -17,6 +17,15 @@ configuration:
   pi_packages:
     name: Pi extension packages
     description: Pi package sources to install and load, one source per entry. Review packages before installing; extensions execute code.
+  npm_packages:
+    name: npm command-line dependencies
+    description: npm package names or pinned versions installed globally for Pi, such as @tobilu/qmd. Packages can execute installation scripts.
+  mcp_auto_discovery:
+    name: Discover Home Assistant MCP servers
+    description: Detect the official Home Assistant MCP integration and running HA-MCP add-on at startup when accessible.
+  mcp_servers:
+    name: MCP servers
+    description: Named MCP servers; config is a JSON object with a url or command and optional args, headers, env, and other Pi MCP settings.
   env_vars:
     name: Environment variables
     description: Environment variables for Pi and its shell, such as provider API keys.

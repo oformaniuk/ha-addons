@@ -1,7 +1,7 @@
 ---
 name: "Pi Coding Agent"
 description: "Pi coding agent with a persistent browser terminal for Home Assistant"
-version: "1.6.1"
+version: "1.6.1.1"
 slug: "ha_pi"
 url: "https://pi.dev"
 arch:
@@ -34,6 +34,9 @@ options:
   cursor_blink: false
   pi_settings: []
   pi_packages: []
+  npm_packages: []
+  mcp_auto_discovery: true
+  mcp_servers: []
   env_vars: []
 schema:
   ui_mode: list(tui|shell)
@@ -45,12 +48,21 @@ schema:
       value: str
   pi_packages:
     - str
+  npm_packages:
+    - str
+  mcp_auto_discovery: bool
+  mcp_servers:
+    - name: str
+      config: str
   env_vars:
     - name: str
       value: str
 backup_exclude:
   - ".env_vars"
   - ".cache/*"
+  - ".npm-global/*"
   - ".pi/agent/auth.json"
+  - ".pi/agent/mcp-auth.json"
+  - ".pi/agent/mcp.json"
   - ".pi/agent/npm/*"
   - ".pi/agent/git/*"

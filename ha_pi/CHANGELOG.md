@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1.1
+
+- Add configurable MCP servers, best-effort Home Assistant MCP discovery, and npm command-line dependencies.
+
 ## 1.6.1
 
 - Initial release with persistent Pi and shell sessions, configurable settings, extension packages, and environment variables.

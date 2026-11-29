@@ -11,6 +11,11 @@ if ! /usr/local/bin/pi-settings.js /data/options.json "$PI_CODING_AGENT_DIR"; th
   exit 1
 fi
 
+if ! /usr/local/bin/pi-mcp.js /data/options.json "$PI_CODING_AGENT_DIR"; then
+  bashio::log.fatal 'Invalid MCP configuration; fix the add-on options and restart.'
+  exit 1
+fi
+
 umask 077
 : > /data/.env_vars
 if bashio::config.has_value 'env_vars'; then
@@ -24,5 +29,24 @@ if bashio::config.has_value 'env_vars'; then
       *) printf 'export %s=%q\n' "$name" "$value" >> /data/.env_vars ;;
     esac
   done
+fi
+# Install user-selected command-line dependencies to persistent storage.
+if bashio::config.has_value 'npm_packages'; then
+  count=$(bashio::config 'npm_packages | length')
+  packages=()
+  for ((i=0; i<count; i++)); do
+    package=$(bashio::config "npm_packages[${i}]")
+    if [[ ! "$package" =~ ^(@[a-z0-9._-]+/)?[a-z0-9._-]+(@[a-zA-Z0-9._~^+-]+)?$ ]]; then
+      bashio::log.fatal 'Invalid npm package specification; use an npm name with an optional version.'
+      exit 1
+    fi
+    packages+=("$package")
+  done
+  if (( ${#packages[@]} > 0 )); then
+    mkdir -p /data/.npm-global
+    if ! npm install --global --prefix /data/.npm-global --no-audit --no-fund -- "${packages[@]}"; then
+      bashio::log.warning 'Some npm dependencies could not be installed; check npm output and restart to retry.'
+    fi
+  fi
 fi
 bashio::log.info 'Pi initialization complete; Pi installs configured packages on startup.'
