@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- Updates Pi coding agent to version `1.7.0`.
+
 ## 1.6.1.3
 
 - Add optional key-only SSH access to the persistent Pi session.
