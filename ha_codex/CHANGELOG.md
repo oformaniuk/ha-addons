@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.174.0
+
+- Updates Codex CLI to version `0.174.0`.
+
 ## 0.173.0
 
 - Updates Codex CLI to version `0.173.0`.
