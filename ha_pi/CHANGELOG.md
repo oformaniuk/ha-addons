@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- Updates Pi coding agent to version `1.9.0`.
+
 ## 1.8.0
 
 - Updates Pi coding agent to version `1.8.0`.
