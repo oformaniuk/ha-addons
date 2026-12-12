@@ -3,7 +3,7 @@ FROM ghcr.io/home-assistant/base-debian:trixie
 ARG BUILD_ARCH
 ARG BUILD_VERSION
 ARG TTYD_VERSION=1.7.7
-ARG PI_VERSION=1.9.1
+ARG PI_VERSION=1.10.0
 
 ENV NODE_ENV=production \
     npm_config_update_notifier=false \

@@ -1,7 +1,7 @@
 ---
 name: "Pi Coding Agent"
 description: "Pi coding agent with a persistent browser terminal for Home Assistant"
-version: "1.9.1"
+version: "1.10.0"
 slug: "ha_pi"
 url: "https://pi.dev"
 arch:
