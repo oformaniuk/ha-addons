@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0
+
+- Updates Pi coding agent to version `1.12.0`.
+
 ## 1.11.0
 
 - Updates Pi coding agent to version `1.11.0`.
